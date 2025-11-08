@@ -1,0 +1,16 @@
+{% extends '<myquiz_app>/base.html' %}
+{% block title %}Events{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Upcoming Events</h1>
+<ul class="space-y-4">
+  {% for e in events %}
+  <li class="bg-white p-4 rounded shadow">
+    <h3 class="font-semibold text-lg">{{ e.title }}</h3>
+    <p class="text-sm text-gray-600">{{ e.date|date:"M d, Y H:i" }} · {{ e.location }}</p>
+    <p class="mt-2">{{ e.description|truncatechars:200 }}</p>
+  </li>
+  {% empty %}
+  <li>No events found.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{% block title %}Quiz & Events{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-900 min-h-screen flex flex-col">
+  <header class="bg-white shadow">
+    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="{% url 'myquiz_app>:home' %}" class="text-2xl font-semibold">Quiz & Events</a>
+      <nav class="space-x-4">
+        <a href="{% url 'myquiz_app>:quiz_list' %}" class="hover:underline">Quizzes</a>
+        <a href="{% url 'myquiz_app>:events' %}" class="hover:underline">Events</a>
+        <a href="/admin/" class="hover:underline">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container mx-auto px-4 py-8 flex-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="text-center py-6 text-sm text-gray-600">
+    © {{ now.year }} Quiz App — Demo
+  </footer>
+</body>
+</html>

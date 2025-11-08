@@ -1,0 +1,33 @@
+{% extends '<myquiz_app>/base.html' %}
+{% block title %}Home | Quiz & Events{% endblock %}
+{% block content %}
+<div class="grid md:grid-cols-2 gap-6">
+  <section>
+    <h2 class="text-xl font-bold mb-4">Quizzes</h2>
+    <ul class="space-y-3">
+      {% for q in quizzes %}
+      <li class="bg-white p-4 rounded shadow">
+        <h3 class="font-semibold">{{ q.title }}</h3>
+        <p class="text-sm text-gray-600">{{ q.description|truncatechars:120 }}</p>
+        <a href="{% url 'myquiz_app:quiz_attempt' q.id %}" class="inline-block mt-3 text-indigo-600">Attempt</a>
+      </li>
+      {% empty %}
+      <li>No quizzes yet.</li>
+      {% endfor %}
+    </ul>
+  </section>
+  <section>
+    <h2 class="text-xl font-bold mb-4">Upcoming Events</h2>
+    <ul class="space-y-3">
+      {% for e in events %}
+      <li class="bg-white p-4 rounded shadow">
+        <h3 class="font-semibold">{{ e.title }}</h3>
+        <p class="text-sm text-gray-600">{{ e.date|date:"M d, Y H:i" }} · {{ e.location }}</p>
+      </li>
+      {% empty %}
+      <li>No upcoming events.</li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+{% endblock %}
